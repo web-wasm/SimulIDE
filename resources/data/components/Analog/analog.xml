@@ -1,0 +1,9 @@
+<!DOCTYPE SimulIDE>
+
+<itemlib>
+
+  <itemset category="Active Components" type="Subcircuit" folder="analog" >
+    <item name="Optocoupler"  info="" icon=":/optocoupler.svg" />
+  </itemset>
+
+</itemlib>

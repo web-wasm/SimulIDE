@@ -1,0 +1,1112 @@
+/* ===================================================================
+ * SimulIDE — light theme
+ *
+ * GENERATED FILE — DO NOT EDIT BY HAND.
+ * Source : resources/themes/tokens.json + theme.qss.template
+ * Regen  : python3 scripts/gen-themes.py
+ *
+ * Resolved palette:
+ *   brandAccent        #0a626f
+ *   brandAccentHover   #0c7280
+ *   brandAccentPress   #064a54
+ *   brandAccentText    #ffffff
+ *   accentSoft         #e2feff
+ *   accentSoftBorder   #bfe6ec
+ *   progress           #0a626f
+ *   toggleOnImg        toggle-on.svg
+ *   stepPlusImg        plus.svg
+ *   stepMinusImg       minus.svg
+ *   stepPlusHoverImg   plus-br.svg
+ *   stepMinusHoverImg  minus-br.svg
+ *   chevronDownImg     chevron-down.svg
+ *   toggleCheckedBorder rgba(0, 0, 0, 0.06)
+ *   bgApp              #fafafa
+ *   bgSurface          #ffffff
+ *   bgElev             #fafafa
+ *   bgHover            #f0f0f0
+ *   fieldBg            #e9ebef
+ *   fieldFocusBg       #ffffff
+ *   cardBg             rgba(255, 255, 255, 0.95)
+ *   cardBorder         rgba(59, 59, 59, 0.12)
+ *   dialogBandBg       #f3f4f6
+ *   sectionLabel       #808080
+ *   editorBg           #ffffff
+ *   editorStatusBg     #ffffff
+ *   editorTabBar       #f3f3f3
+ *   editorTabInactive  #ececec
+ *   editorTabText      #333333
+ *   text               #333333
+ *   textSubtle         #595959
+ *   textMuted          #808080
+ *   textDisabled       #b3b3b3
+ *   placeholder        #ababab
+ *   border             #ededed
+ *   borderMuted        #f0f0f0
+ *   divider            #cccccc
+ *   canvasBorder       #ededed
+ *   success            #22c55e
+ *   warn               #f59e0b
+ *   error              #ef4444
+ *   scrollHandle       #cfcfcf
+ *   scrollHandleHover  #a8a8a8
+ *   tooltipBg          #333333
+ *   tooltipText        #ffffff
+ *   selectionBg        rgba(10, 98, 111, 0.5)
+ *   selectionText      #ffffff
+ *   outPanelBg         #1f2328
+ *   outPanelText       #e5e9f0
+ *   outPanelBorder     #2b313a
+ * =================================================================== */
+
+/* Modern design language for SimulIDE (Qt chrome).
+ * Philosophy: NO borders anywhere except dialog boxes and menu boxes (which
+ * get a soft, subtle border + rounded corners). Separation is carried by
+ * surface colour and a very soft grey hover. Colour is reserved for meaning
+ * (brand teal = active/primary; green/red = run/stop, handled in icons).
+ * Generated from tokens.json — do not edit by hand. */
+
+QMainWindow {
+    background-color: #fafafa;
+    color: #333333;
+}
+
+QWidget { color: #333333; }
+
+/* Dialog box — one of the two surfaces that keep a border (soft + rounded).
+   White card so the filled (borderless) fields inside it read clearly. */
+QDialog {
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+}
+
+/* ---------- Menus ---------- */
+QMenuBar {
+    background-color: #ffffff;
+    padding: 2px 6px;
+    spacing: 2px;
+}
+QMenuBar::item {
+    background: transparent;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+QMenuBar::item:selected { background-color: #f0f0f0; }
+QMenuBar::item:pressed  { background-color: #f0f0f0; }
+
+/* Menu box — the other surface that keeps a border (soft + rounded). */
+QMenu {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+    padding: 6px;
+}
+QMenu::item {
+    padding: 6px 22px;
+    border-radius: 6px;
+}
+QMenu::item:selected { background-color: #f0f0f0; }
+QMenu::separator     { height: 1px; background: #f0f0f0; margin: 5px 8px; }
+
+/* ---------- Toolbars (borderless) ---------- */
+QToolBar {
+    background-color: #ffffff;
+    border: none;
+    spacing: 4px;
+    padding: 4px;
+}
+QToolBar#editorTopBar {
+    background-color: #fafafa;
+    border: none;
+    padding: 0px;
+}
+QToolBar::separator {
+    background-color: #cccccc;
+    width: 1px;
+    margin: 4px 8px;
+}
+
+/* ---------- Icon buttons (no border — hover background only) ---------- */
+QToolButton {
+    background-color: transparent;
+    border: none;
+    padding: 4px;
+    border-radius: 6px;
+}
+QToolButton:hover    { background-color: #f0f0f0; }
+QToolButton:pressed  { background-color: #f0f0f0; }
+QToolButton:checked  { background-color: #e2feff; }   /* teal = active */
+QToolButton:disabled { color: #b3b3b3; }
+
+/* Toolbar overflow chevron (">>") — visible at rest via a soft fill, no border */
+QToolButton#qt_toolbar_ext_button {
+    qproperty-arrowType: RightArrow;
+    qproperty-text: ">>";
+    qproperty-toolButtonStyle: TextOnly;
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 4px;
+}
+QToolButton#qt_toolbar_ext_button:hover   { background-color: #e2feff; }
+QToolButton#qt_toolbar_ext_button:pressed { background-color: #e2feff; }
+
+/* ---------- Push buttons (filled, borderless) ---------- */
+QPushButton {
+    background-color: #f0f0f0;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    color: #333333;
+}
+QPushButton:hover    { background-color: #e2feff; }
+QPushButton:pressed  { background-color: #bfe6ec; }
+/* Primary action — brand teal marks the path forward. */
+QPushButton:default {
+    background-color: #0a626f;
+    color: #ffffff;
+}
+QPushButton:default:hover   { background-color: #0c7280; }
+QPushButton:default:pressed { background-color: #064a54; }
+QPushButton:disabled        { color: #b3b3b3; background-color: #fafafa; }
+
+/* ---------- Inputs (transparent, bordered, brand-highlight on hover) ----------
+   Input guideline: transparent fill, a soft border, and a brand-coloured
+   border highlight on hover/focus. */
+QLineEdit, QPlainTextEdit, QTextEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background-color: transparent;
+    border: 1px solid #ededed;
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #333333;
+    selection-background-color: rgba(10, 98, 111, 0.5);
+    selection-color: #ffffff;
+}
+QLineEdit#channel0, QLineEdit#channel1, QLineEdit#channel2, QLineEdit#channel3,
+QLineEdit#channel4, QLineEdit#channel5, QLineEdit#channel6, QLineEdit#channel7 {
+    padding: 0px 3px;
+}
+QLineEdit:hover, QPlainTextEdit:hover, QTextEdit:hover,
+QSpinBox:hover,  QDoubleSpinBox:hover,  QComboBox:hover,
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus,
+QSpinBox:focus,  QDoubleSpinBox:focus,  QComboBox:focus {
+    border: 1px solid #0a626f;
+}
+QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled {
+    color: #b3b3b3;
+    border: 1px solid #f0f0f0;
+}
+
+/* Number fields are horizontal steppers: [-] value [+], minus left / plus
+   right, value centred. Mouse-wheel and keyboard editing are preserved by
+   keeping the native QAbstractSpinBox. */
+QAbstractSpinBox {
+    padding-left: 28px;
+    padding-right: 28px;
+}
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {
+    subcontrol-origin: border;
+    width: 26px;
+    background: transparent;
+    border: none;
+}
+QAbstractSpinBox::down-button { subcontrol-position: left center;  border-right: 1px solid #ededed; }
+QAbstractSpinBox::up-button   { subcontrol-position: right center; border-left:  1px solid #ededed; }
+/* No background change on hover — the glyph itself turns the brand colour. */
+QAbstractSpinBox::up-arrow   { image: url(:/plus.svg);  width: 11px; height: 11px; }
+QAbstractSpinBox::down-arrow { image: url(:/minus.svg); width: 11px; height: 11px; }
+QAbstractSpinBox::up-arrow:hover   { image: url(:/plus-br.svg);  }
+QAbstractSpinBox::down-arrow:hover { image: url(:/minus-br.svg); }
+QAbstractSpinBox::up-arrow:disabled, QAbstractSpinBox::down-arrow:disabled { opacity: 80; }
+
+/* Keep the editor's output/log pane dark for code-console legibility. It's a
+   full-bleed console, not an input field: opt out of the global QPlainTextEdit
+   border/rounded-frame/padding rule (and its hover/focus accent border) so no
+   outer box or rounded corners are drawn around it. */
+OutPanelText {
+    background-color: #1f2328;
+    color: #e5e9f0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    selection-background-color: #2b313a;
+    selection-color: #ffffff;
+}
+OutPanelText:hover, OutPanelText:focus {
+    border: none;
+}
+
+/* The code editor is a full-bleed canvas, not an input field: opt out of the
+   QPlainTextEdit border/rounded-frame/padding rule above (and its hover/focus
+   accent border), so no outer box is drawn around the code. */
+CodeEditor {
+    border: none;
+    border-radius: 0;
+    padding: 0;
+}
+CodeEditor:hover, CodeEditor:focus {
+    border: none;
+}
+
+/* Inline find/replace overlay (FindBar) that floats over the editor viewport.
+   A small elevated panel: editor-tab-bar fill, soft border, rounded. Rules are
+   object-name scoped so they don't leak onto the app's other line edits and
+   tool buttons. (The live match highlights are QTextEdit selections, coloured
+   in FindBar::refreshHighlights — QSS can't style individual text ranges.) */
+#editorFindBar {
+    background-color: #f3f3f3;
+    border: 1px solid #ededed;
+    border-radius: 6px;
+}
+/* The find/replace "boxes" are wrapper frames; the border lives on the frame so
+   the in-field toggle icons (Aa/ab/.* , AB) sit inside it. FindBar drives a
+   "focused" property on the wrapper to raise an accent ring while typing. */
+#editorFindBar QFrame#findField, #editorFindBar QFrame#replaceField {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 4px;
+}
+#editorFindBar QFrame#findField[focused="true"],
+#editorFindBar QFrame#replaceField[focused="true"] {
+    border: 1px solid #0a626f;
+}
+/* The line edit inside a wrapper is borderless/transparent — the frame is the box. */
+#editorFindBar QFrame#findField QLineEdit,
+#editorFindBar QFrame#replaceField QLineEdit {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 2px 1px;
+    color: #333333;
+    selection-background-color: #0a626f;
+    selection-color: #ffffff;
+}
+#editorFindBar QLabel#findCount {
+    color: #808080;
+    padding: 0 3px;
+    background: transparent;
+    border: none;
+}
+#editorFindBar QToolButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    min-width: 16px;
+    min-height: 16px;
+    padding: 1px;
+}
+#editorFindBar QToolButton:hover   { background-color: #f0f0f0; }
+#editorFindBar QToolButton:checked { background-color: #e2feff; }
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 24px;
+    border: none;
+}
+QComboBox::down-arrow {
+    image: url(:/chevron-down.svg);
+    width: 16px;
+    height: 16px;
+}
+/* Combo popup is a flat, clean menu box. */
+QComboBox QAbstractItemView {
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #ededed;
+    border-radius: 0px;
+    selection-background-color: #e2feff;
+    selection-color: #333333;
+    outline: 0;
+    padding: 0px;
+}
+QComboBox QAbstractItemView::item {
+    color: #333333;
+    padding: 6px 12px;
+    border-radius: 0px;
+}
+QComboBox QAbstractItemView::item:hover,
+QComboBox QAbstractItemView::item:selected {
+    background-color: #e2feff;
+    color: #333333;
+}
+
+/* ---------- Tabs (clean underline style) ---------- */
+QTabWidget::pane {
+    border: none;
+    background: #ffffff;
+    top: -1px;
+}
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab {
+    background: transparent;
+    color: #808080;
+    padding: 8px 16px;
+    margin-right: 4px;
+    border: none;
+    border-bottom: 2px solid transparent;   /* room for the active underline */
+}
+QTabBar::tab:hover    { color: #333333; }
+QTabBar::tab:selected {                      /* brand underline marks the path */
+    color: #333333;
+    font-weight: 700;
+    border-bottom: 2px solid #0a626f;
+}
+
+/* ---------- Tree / List / Table (borderless) ---------- */
+QTreeView, QListView, QTableView {
+    background: #ffffff;
+    alternate-background-color: #fafafa;
+    border: none;
+    selection-background-color: transparent;
+    selection-color: #333333;
+    outline: 0;
+    show-decoration-selected: 1;
+}
+QTreeView::item, QListView::item, QTableView::item {
+    padding: 4px 6px;
+    margin: 2px 0;
+    border: none;
+    border-radius: 5px;
+}
+QTreeView::item:hover, QListView::item:hover, QTableView::item:hover {
+    background: #f0f0f0;
+}
+QTreeView::item:selected, QListView::item:selected, QTableView::item:selected {
+    background: #e2feff;
+    color: #333333;
+}
+QHeaderView::section {
+    background: #fafafa;
+    color: #333333;
+    border: none;
+    padding: 6px 8px;
+}
+
+/* ---------- Dock widgets (borderless) ---------- */
+QDockWidget { titlebar-close-icon: none; titlebar-normal-icon: none; }
+QDockWidget::title {
+    background: #fafafa;
+    border: none;
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* ---------- Status bar (borderless) ---------- */
+QStatusBar { background: #ffffff; border: none; color: #808080; }
+QStatusBar::item { border: none; }
+
+/* ---------- Group box (borderless soft panel) ---------- */
+QGroupBox {
+    background: #fafafa;
+    border: none;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding-top: 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 6px;
+    color: #808080;
+    font-weight: 600;
+}
+
+/* ---------- Scroll bars ---------- */
+QScrollBar:vertical   { background: transparent; width: 12px;  margin: 2px; }
+QScrollBar:horizontal { background: transparent; height: 12px; margin: 2px; }
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: #cfcfcf;
+    border-radius: 4px;
+    min-height: 24px;
+    min-width: 24px;
+}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover { background: #a8a8a8; }
+QScrollBar::add-line, QScrollBar::sub-line { background: transparent; height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+
+/* ---------- Splitter ---------- */
+QSplitter::handle       { background: #fafafa; }
+QSplitter::handle:hover { background: #f0f0f0; }
+
+/* ---------- Tooltip (small dark box, rounded) ---------- */
+QToolTip {
+    background-color: #333333;
+    color: #ffffff;
+    border: none;
+    padding: 5px 9px;
+    border-radius: 6px;
+    opacity: 230;
+}
+
+/* ---------- Progress bar (borderless) ---------- */
+QProgressBar {
+    background: #f0f0f0;
+    border: none;
+    border-radius: 4px;
+    text-align: center;
+    color: #333333;
+}
+QProgressBar::chunk { background-color: #0a626f; border-radius: 4px; }
+
+/* ---------- Slider ---------- */
+QSlider::groove:horizontal { height: 4px; background: #f0f0f0; border-radius: 2px; }
+QSlider::handle:horizontal {
+    background: #0a626f;
+    width: 14px; height: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+QSlider::handle:horizontal:hover { background: #0c7280; }
+
+/* ---------- Checkbox / Radio ----------
+   The indicator keeps a subtle outline — it's the control's own glyph (the
+   "box" you tick), not a panel border, so the borderless rule doesn't apply. */
+QCheckBox::indicator, QRadioButton::indicator { width: 15px; height: 15px; }
+QCheckBox::indicator:unchecked, QRadioButton::indicator:unchecked {
+    border: 1.5px solid #cccccc;
+    background: #e9ebef;
+    border-radius: 4px;
+}
+QRadioButton::indicator:unchecked { border-radius: 8px; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    background: #0a626f;
+    border: 1.5px solid #0a626f;
+    border-radius: 4px;
+}
+QRadioButton::indicator:checked { border-radius: 8px; }
+
+/* Toggle switch — a checkbox opting in by objectName. The pill+knob is drawn
+   by the SVG, so this overrides the outlined-glyph rule above for #toggleSwitch. */
+QCheckBox#toggleSwitch::indicator {
+    width: 36px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+}
+QCheckBox#toggleSwitch::indicator:unchecked { image: url(:/toggle-off.svg);    }
+QCheckBox#toggleSwitch::indicator:checked   { image: url(:/toggle-on.svg);    }
+
+/* ---------- App-specific widgets (objectName-targeted) ----------
+   Previously inline setStyleSheet() calls; centralised so both themes cover
+   them, following the same borderless rules. */
+
+/* Editor drawer surface (m_editor). */
+EditorWindow { background-color: #fafafa; }
+
+/* Component search box (m_searchComponent) — transparent, bordered. */
+QLineEdit#componentSearch {
+    background-color: transparent;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 0 8px;
+}
+QLineEdit#componentSearch:focus {
+    background-color: transparent;
+    border: 1px solid #cccccc;       /* neutral, no accent tint */
+}
+
+/* Editor drawer launcher button with border. */
+QToolButton#openEditorBtn {
+    border: 1px solid #ededed;
+    border-radius: 4px;
+    margin-left: 5px;
+    padding: 2px 6px;
+}
+QToolButton#openEditorBtn:checked {
+    color: #0E9BB0;
+    border: 1px solid #0E9BB0;
+}
+
+/* Debug button (borderless). */
+QToolButton#debugBtn {
+    border: none;
+    margin-left: 5px;
+    padding: 2px 6px;
+}
+
+/* MCU Dropdown ComboBox. */
+QComboBox#mcuCombo {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+}
+
+/* HEX / Code toggle container. */
+QWidget#hexCodeToggleContainer {
+    background-color: #e9ebef;
+    border: 1px solid #ededed;
+    border-radius: 6px;
+}
+
+/* Toggle buttons inside container. */
+QPushButton#toggleHexBtn, QPushButton#toggleCodeBtn {
+    background: transparent;
+    border: none;
+    padding: 5px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #808080;
+    outline: none;
+}
+QPushButton#toggleHexBtn:hover, QPushButton#toggleCodeBtn:hover {
+    color: #333333;
+}
+QPushButton#toggleHexBtn:checked, QPushButton#toggleCodeBtn:checked {
+    background-color: #ffffff;
+    color: #333333;
+}
+QPushButton#toggleHexBtn:checked:hover, QPushButton#toggleCodeBtn:checked:hover {
+    background-color: #ffffff;
+}
+
+QPushButton#toggleHexBtn {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+QPushButton#toggleCodeBtn {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-left: 1px solid #ededed;
+}
+
+/* Editor drawer resize handle (m_drawerHandle): a slim vertical strip, no grip
+   icon. Blends at rest, lights up in the brand primary on hover (VS Code sash). */
+QWidget#editorDrawerHandle {
+    background-color: #fafafa;
+}
+QWidget#editorDrawerHandle:hover { background-color: #0a626f; }
+
+/* ---------- Left activity rail (m_activityBar) ----------
+   Icon-only vertical rail. No button fill — the active mode is shown by the
+   brand-teal icon tint (ThemedIconEngine), not a background. */
+QToolBar#activityBar {
+    background: #ffffff;
+    border: none;
+    border-right: 1px solid rgba(59, 59, 59, 0.12);
+    padding: 8px 0;
+    /* Gap between the 32px pills. This is the only thing setting that rhythm —
+       the buttons carry no vertical margin, deliberately (see below). */
+    spacing: 12px;
+}
+/* The button IS the 32x32 hover pill (MainWindow::buildActivityBar sets that
+   size), so every box value here is 32 and margin stays 0 on all four edges.
+   Side margins in particular must stay 0: QToolBarLayout already insets items
+   4px on each side, which is what centres the pill in the rail — adding margins
+   here would push the box past the 32px the layout offers and shift the icons
+   right. The rail's `spacing` sets the gap between pills, so a vertical margin
+   would double-count it. */
+QToolBar#activityBar QToolButton {
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0px;
+}
+QToolBar#activityBar QToolButton:hover {
+    background: #f0f0f0;
+    border-radius: 6px;
+}
+QToolBar#activityBar QToolButton:checked {
+    background: transparent;
+}
+QToolBar#activityBar QToolButton::menu-indicator { image: none; width: 0; }
+
+/* ---------- Floating control cards over the canvas ----------
+   The sim card (m_simCard, a QWidget), zoom card (m_zoomCard, a QToolBar) and
+   debug card (m_debugCard, a QWidget) all share objectName "floatCard": a flat,
+   near-opaque surface with a soft hairline and rounded corners (no drop shadow).
+   Buttons are borderless with a soft hover; the 7px padding sizes the 20px icons
+   to the 34px footprint the sim card's manual geometry also uses. */
+#floatCard {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(59, 59, 59, 0.12);
+    border-radius: 16px;
+}
+#floatCard QToolButton {
+    border: none;
+    border-radius: 10px;
+    padding: 7px;
+}
+#floatCard QToolButton:hover { background: #f0f0f0; }
+#floatCard QLabel { font-weight: 700; }
+/* Debug card divider (a QFrame VLine) — the line colour is the `color` role. */
+#floatCard QFrame { color: rgba(59, 59, 59, 0.12); }
+
+/* Zoom card is a QToolBar — add container padding + native separators. */
+QToolBar#floatCard { padding: 5px 8px; spacing: 3px; }
+QToolBar#floatCard QLabel { padding: 0 6px; }
+QToolBar#floatCard::separator {
+    background: rgba(59, 59, 59, 0.12);
+    width: 1px;
+    margin: 5px 3px;
+}
+
+/* ---------- Sim-info / performance overlay (InfoWidget) ----------
+   Same flat card as above (slightly tighter 14px radius), holding the elapsed
+   time and real-time-ratio labels. */
+#simInfoOverlay {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(59, 59, 59, 0.12);
+    border-radius: 14px;
+}
+#simInfoOverlay QLabel {
+    color: #333333;
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+}
+#simInfoOverlay QLabel#simInfoSeparator { background: rgba(59, 59, 59, 0.12); }
+
+/* ---------- Component library panel ---------- */
+/* Floating left overlay surface. */
+QWidget#componentPanel {
+    background-color: transparent;
+    border: none;
+}
+QWidget#componentPanelBody {
+    background-color: #ffffff;
+    border-right: 1px solid #ededed;
+}
+QWidget#componentPanelContent { background-color: #ffffff; }
+
+/* Uppercase section header (a top-level category). */
+/* OLD: a plain muted-grey label with almost no separation between sections,
+   which made it hard to tell where SOURCES ended and METERS began. Kept here
+   for reference / quick rollback.
+QLabel#compSectionHeader {
+    color: #808080;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 2px 0;
+}
+*/
+/* NEW: each section is a highlighted band with an accent left-bar and a
+   top margin, so sections (SOURCES, METERS, ...) read as clearly separated
+   groups and the user can scan them at a glance. */
+QLabel#compSectionHeader {
+    color: #0a626f;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 8px;
+    background-color: #e2feff;
+    border-left: 3px solid #0a626f;
+    border-radius: 4px;
+}
+
+/* Grid card: icon on top, label below. */
+QToolButton#componentCard {
+    background-color: #ffffff;
+    color: #808080;            /* soft/greyish label */
+    border: 1px solid #ededed;
+    border-radius: 10px;
+    padding: 5px 3px;
+}
+/* Hover: keep the surface fill but draw a brand-accent outline so the card
+   reads as lifted/interactive (spec: primary outline on hover). */
+QToolButton#componentCard:hover {
+    background-color: #ffffff;
+    border: 1px solid #0a626f;
+}
+/* OLD: the expanded card was only marked with a faint grey hover background
+   and a neutral grey border, which was too subtle to spot which card was
+   open. Kept for reference / rollback.
+QToolButton#componentCard:checked {
+    background-color: #f0f0f0;
+    border: 1px solid #cccccc;
+}
+*/
+/* NEW: the open (clicked) card is highlighted with the brand accent — a soft
+   accent fill plus an accent border — so it stands out as the active section
+   and visually pairs with its expanded menu (same accent) below it. */
+QToolButton#componentCard:checked {
+    background-color: #e2feff;
+    border: 1px solid #0a626f;
+}
+
+/* Expanded category list / search-results container. */
+QWidget#componentListBox {
+    background-color: #ffffff;
+    border: 1px solid #bfe6ec;
+    border-radius: 8px;
+}
+
+/* Inline component list revealed directly beneath the clicked category card.
+   Shares the brand accent of the open card so the user immediately sees the
+   menu belongs to that card (and to that section), not to the whole panel. */
+QWidget#componentExpandedBox {
+    background-color: #e2feff;
+    border: 1px solid #0a626f;
+    border-radius: 8px;
+}
+
+/* Collapsible sub-category header inside an expanded category (e.g. 7400
+   Series -> 00-99 / 100-199, AVR -> ATMEGA / ATTINY). A clean clickable pill:
+   surface fill so it lifts off the accent box, brand-accent label + chevron. */
+QToolButton#compSubHeader {
+    background-color: #ffffff;
+    color: #0a626f;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+}
+QToolButton#compSubHeader:hover   { background-color: #f0f0f0; }
+QToolButton#compSubHeader:checked { background-color: #ffffff; }
+
+/* Compact list row: icon beside label. */
+QToolButton#componentListRow {
+    background-color: transparent;
+    color: #333333;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 6px;
+    text-align: left;
+}
+QToolButton#componentListRow:hover   { background-color: #f0f0f0; }
+QToolButton#componentListRow:checked { background-color: #f0f0f0; }
+
+/* Collapse / expand notch — a compact rounded tab on the panel's right edge. */
+QToolButton#componentPanelHandle {
+    background-color: #fafafa;
+    border: 1px solid #ededed;
+    border-left: none;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+QToolButton#componentPanelHandle:hover { background-color: #f0f0f0; }
+
+/* Custom tooltip used under WASM (m_tip in WasmTooltipFilter). */
+QLabel#wasmToolTip {
+    background-color: #333333;
+    color: #ffffff;
+    padding: 5px 9px;
+    border: none;
+    border-radius: 6px;
+}
+
+/* Inline validation error text (e.g. New-File dialog). */
+QLabel#validationError { color: #ef4444; }
+
+/* ---------- Dialog card (card-style properties-dialog look) ----------
+   A dialog body (white surface, underline tabs) framed by a tinted header
+   band and footer band — the shared design language for app dialogs. */
+QWidget#dialogHeader {
+    background-color: #f3f4f6;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+QWidget#dialogFooter {
+    background-color: #f3f4f6;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+QLabel#dialogTitle    { color: #333333;        font-size: 15px; font-weight: 700; }
+QLabel#dialogSubtitle { color: #808080;   font-size: 12px; }
+
+/* Body surface between the bands. */
+QWidget#dialogBody { background-color: #ffffff; border: none; }
+
+/* Header icon buttons (help / close) — borderless, hover background only. */
+QToolButton#dialogIconBtn { background: transparent; border: none; padding: 4px; border-radius: 6px; }
+QToolButton#dialogIconBtn:hover { background-color: #f0f0f0; }
+
+/* Footer Reset — flat text button (dialog is live-update, so no Apply). */
+QPushButton#resetButton { background: transparent; border: none; color: #808080; }
+QPushButton#resetButton:hover { background-color: #f0f0f0; color: #333333; }
+
+/* ---------- Code editor chrome (VS Code feel) ----------
+   The editor text area itself is painted in C++ (Theme::editor*()); these rules
+   cover the surrounding chrome: document tabs and the bottom status bar. */
+QTabWidget#docWidget::pane { border: none; background: #ffffff; }
+QTabWidget#docWidget > QTabBar {
+    qproperty-drawBase: 0;
+    background: #f3f3f3;              /* editorGroupHeader.tabsBackground */
+}
+QTabWidget#docWidget QTabBar::tab {
+    background: #ececec;         /* tab.inactiveBackground */
+    color: #333333;
+    padding: 10px 14px;          /* taller tab row (VS Code-ish header height) */
+    border: none;
+    border-top: 1px solid transparent;       /* active accent slot (top, VS Code) */
+    margin: 0;
+}
+QTabWidget#docWidget QTabBar::tab:selected {
+    background: #ffffff;                   /* active tab fuses with the editor */
+    color: #333333;
+    border-top: 1px solid #007acc;           /* tab.activeBorderTop (VS Code blue) */
+}
+/* Per-tab "⋮" menu button (Save / Delete) — replaces the stock close X. */
+QToolButton#tabMenuBtn {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 2px;
+    margin: 0 4px 0 2px;
+}
+QToolButton#tabMenuBtn:hover  { background-color: #f0f0f0; }
+QToolButton#tabMenuBtn::menu-indicator { image: none; width: 0; height: 0; }
+
+/* End-of-tab-row "+" button (New / Open File). */
+QToolButton#addFileBtn {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 4px;
+}
+QToolButton#addFileBtn:hover  { background-color: #f0f0f0; }
+QToolButton#addFileBtn::menu-indicator { image: none; width: 0; height: 0; }
+
+/* Soft, subtle divider between the editor top bar (MCU row) and the editor. */
+QWidget#editorTopRow {
+    border-bottom: 1px solid #ededed;
+}
+
+/* Bottom status bar */
+QFrame#editorStatusBar {
+    background-color: #ffffff;
+    border: none;
+    border-top: 1px solid #cccccc;
+    min-height: 24px;
+    max-height: 26px;
+}
+QFrame#editorStatusBar QLabel {
+    color: #808080;
+    font-size: 12px;
+    padding: 0 4px;
+}
+QFrame#editorStatusBar QLabel#statusBadge {
+    color: #333333;
+    font-weight: 600;
+    font-size: 12px;
+    padding-right: 8px;
+}
+QFrame#editorStatusBar QLabel#statusTheme {
+    color: #595959;
+    font-size: 11px;
+}
+
+/* ---------- Simulation Info Canvas Overlay ---------- */
+QWidget#simInfoOverlay {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 6px;
+}
+QWidget#simInfoOverlay QLabel {
+    color: #333333;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 4px;
+}
+QWidget#simInfoOverlay QLabel#simTimeIconLabel,
+QWidget#simInfoOverlay QLabel#simSpeedIconLabel {
+    padding: 0px;
+}
+
+/* ---------- Circuit Canvas View Border ---------- */
+QGraphicsView#CircuitView {
+    border: 1px solid #ededed;
+}
+
+/* ---------- Oscilloscope & Logic Analyzer Panel Styling ---------- */
+DataWidget, DataLaWidget {
+    background-color: transparent;
+}
+
+DataWidget QLabel, DataLaWidget QLabel {
+    color: #333333;
+}
+
+DataWidget QLineEdit, DataLaWidget QLineEdit {
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    color: #111111;
+}
+
+DataWidget QLineEdit:hover, DataLaWidget QLineEdit:hover,
+DataWidget QLineEdit:focus, DataLaWidget QLineEdit:focus {
+    border: 1px solid rgba(0, 0, 0, 0.6);
+}
+
+PlotDisplay {
+    border: 1.5px solid #2f343f;
+    border-radius: 4px;
+    background-color: #000000;
+}
+
+QToolButton#expandButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3c404b, stop:1 #252830);
+    color: #e5e9f0;
+    border: 1px solid #3c404b;
+    border-radius: 4px;
+    padding: 1px 4px;
+}
+
+QToolButton#expandButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #4c505b, stop:1 #353840);
+    border-color: #5c606b;
+}
+
+QToolButton#expandButton:pressed {
+    background: #1e2025;
+    border-color: #1a1c20;
+}
+
+/* ---------- Workspace Sidebar (VS Code Explorer style) ---------- */
+WorkspaceSidebar {
+    background-color: #fafafa;
+}
+SidebarHeader {
+    background-color: #f3f3f3;
+    border-top: 1px solid #cccccc;
+}
+QTreeView#workspaceSidebarTree {
+    background-color: #fafafa;
+    border: none;
+    color: #595959;
+    font-size: 13px;
+}
+QTreeView#workspaceSidebarTree::item {
+    height: 24px;
+}
+QTreeView#workspaceSidebarTree::item:hover {
+    background-color: #f0f0f0;
+    color: #333333;
+}
+QTreeView#workspaceSidebarTree::item:selected {
+    background-color: #f0f0f0;
+    color: #333333;
+}
+QListWidget#workspaceSidebarLibList {
+    background-color: #fafafa;
+    border: none;
+    color: #595959;
+    font-size: 13px;
+}
+QListWidget#workspaceSidebarLibList::item {
+    height: 24px;
+    padding-left: 6px;
+}
+QListWidget#workspaceSidebarLibList::item:hover {
+    background-color: #f0f0f0;
+    color: #333333;
+}
+QListWidget#workspaceSidebarLibList::item:selected {
+    background-color: #f0f0f0;
+    color: #333333;
+}
+
+/* ---------- Editor #include dialogs (objectName-targeted) ----------
+   The library header picker (#includeHeadersDialog) and the "Resolving
+   headers" busy modal (#headerResolveDialog). Frameless modal cards (an
+   opaque window clipped by a rounded widget mask — WA_TranslucentBackground
+   doesn't composite on Qt-WASM; keep the mask radius in codeeditor.cpp's
+   RoundedCardMask in sync with the radius below):
+   custom header row with a close ✕, muted prompt, a bordered
+   scrollable header list with hairline row separators, and a teal primary +
+   quiet secondary footer. Typography runs ~50% larger than the app default
+   for a roomy, modern read. */
+QDialog#includeHeadersDialog, QDialog#headerResolveDialog {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 14px;
+}
+QLabel#dialogHeaderTitle {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333333;
+    background: transparent;
+}
+QToolButton#dialogCloseBtn {
+    font-size: 18px;
+    color: #808080;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+QToolButton#dialogCloseBtn:hover { background-color: #f0f0f0; color: #333333; }
+QFrame#dialogHeaderLine { background-color: #ededed; border: none; }
+QLabel#dialogTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333333;
+    background: transparent;
+}
+QLabel#dialogSubtitle {
+    font-size: 17px;
+    color: #808080;
+    background: transparent;
+}
+/* Bordered rounded list box; the rows inside stay transparent so the card's
+   surface shows through the rounded corners. */
+QScrollArea#headerListBox {
+    border: 1px solid #ededed;
+    border-radius: 12px;
+    background: transparent;
+}
+QScrollArea#headerListBox QWidget#headerListInner { background: transparent; }
+/* Header rows: roomy, separator-divided, soft hover; big rounded indicator
+   with a white tick when checked. */
+QDialog#includeHeadersDialog QCheckBox#headerCheck {
+    font-size: 19px;
+    color: #333333;
+    padding: 12px 12px;
+    spacing: 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+}
+QDialog#includeHeadersDialog QCheckBox#headerCheck:hover { background-color: #f0f0f0; }
+QDialog#includeHeadersDialog QCheckBox#headerCheck::indicator { width: 24px; height: 24px; }
+QDialog#includeHeadersDialog QCheckBox#headerCheck::indicator:unchecked {
+    border: 2px solid #cccccc;
+    background: #ffffff;
+    border-radius: 7px;
+}
+QDialog#includeHeadersDialog QCheckBox#headerCheck::indicator:checked {
+    border: 2px solid #0a626f;
+    background: #0a626f;
+    border-radius: 7px;
+    image: url(:/check-white.svg);
+}
+/* Footer buttons: large targets; the default (Add to Code) picks up the
+   global brand-teal QPushButton:default rule. */
+QDialog#includeHeadersDialog QPushButton {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: 10px;
+}
+QDialog#includeHeadersDialog QPushButton#dialogCancelBtn {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    color: #333333;
+}
+QDialog#includeHeadersDialog QPushButton#dialogCancelBtn:hover { background-color: #f0f0f0; }
+/* Slim indeterminate teal bar under the "Resolving headers" text. */
+QDialog#headerResolveDialog QProgressBar {
+    background: #f0f0f0;
+    border: none;
+    border-radius: 3px;
+}
+QDialog#headerResolveDialog QProgressBar::chunk {
+    background-color: #0a626f;
+    border-radius: 3px;
+}

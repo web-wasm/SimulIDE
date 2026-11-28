@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>infoWidget</class>
+ <widget class="QWidget" name="infoWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>10</height>
+   </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Preferred" vsizetype="Ignored">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="minimumSize">
+   <size><width>0</width><height>0</height></size>
+  </property>
+  <property name="maximumSize">
+   <size><width>16777215</width><height>16777215</height></size>
+  </property>
+  <property name="windowTitle">
+   <string notr="true">Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#infoWidget, QWidget#infoScrollContent { background: #FFFFFF; }
+QScrollArea#infoScroll { border: none; background: transparent; }
+QFrame[role=&quot;card&quot;] {
+    background: #F4F6F9;
+    border: 1px solid #E5E9F0;
+    border-radius: 6px;
+}
+QFrame[role=&quot;card&quot;] QLabel { background: transparent; border: none; }
+QLabel[role=&quot;caption&quot;] {
+    color: #57606A;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+QLabel[role=&quot;value&quot;]      { color: #0F62FE; font-weight: 700; }
+QLabel[role=&quot;valueDanger&quot;] { color: #B91C1C; font-weight: 700; }
+QLabel[role=&quot;valueDark&quot;]   { color: #1F2328; font-weight: 700; }</string>
+  </property>
+
+  <!-- Outer wrapper: a scroll area so the splitter controls how much of the
+       info is shown. Default splitter sizing reveals only the sim-time card;
+       dragging the splitter up reveals the rest, with the scroll area
+       handling overflow. sizePolicy=Ignored vertically means card-visibility
+       changes inside (overload/MCU) never push the splitter around. -->
+  <layout class="QVBoxLayout" name="outerLayout">
+   <property name="leftMargin">   <number>0</number> </property>
+   <property name="topMargin">    <number>0</number> </property>
+   <property name="rightMargin">  <number>0</number> </property>
+   <property name="bottomMargin"> <number>0</number> </property>
+   <property name="spacing">      <number>0</number> </property>
+   <item>
+    <widget class="QScrollArea" name="infoScroll">
+     <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+     <property name="widgetResizable"><bool>true</bool></property>
+     <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+     <property name="verticalScrollBarPolicy"><enum>Qt::ScrollBarAsNeeded</enum></property>
+     <widget class="QWidget" name="infoScrollContent">
+      <layout class="QVBoxLayout" name="rootLayout">
+       <property name="leftMargin">    <number>0</number> </property>
+       <property name="topMargin">     <number>0</number> </property>
+       <property name="rightMargin">   <number>0</number> </property>
+       <property name="bottomMargin">  <number>0</number> </property>
+       <property name="spacing">       <number>4</number> </property>
+
+       <!-- ====================== Simulation Time card ====================== -->
+       <item>
+        <widget class="QFrame" name="simTimeCard">
+         <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+         <property name="role" stdset="0"><string notr="true">card</string></property>
+         <layout class="QHBoxLayout" name="simTimeCardLayout">
+          <property name="leftMargin">   <number>10</number> </property>
+          <property name="topMargin">    <number>6</number>  </property>
+          <property name="rightMargin">  <number>10</number> </property>
+          <property name="bottomMargin"> <number>6</number>  </property>
+          <property name="spacing">      <number>10</number> </property>
+          <item>
+           <widget class="QLabel" name="simTimeLabel">
+            <property name="text"><string>SIMULATION TIME</string></property>
+            <property name="role" stdset="0"><string notr="true">caption</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="simTime">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text"><string notr="true">00:00:00 s  000 ms  000 µs  000 ns  000 ps</string></property>
+            <property name="role" stdset="0"><string notr="true">valueDanger</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ====================== Metric cards row ====================== -->
+       <item>
+        <layout class="QHBoxLayout" name="cardsRow">
+         <property name="spacing"><number>6</number></property>
+
+         <!-- Target Speed -->
+         <item>
+          <widget class="QFrame" name="targetSpeedCard">
+           <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+             <horstretch>1</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="targetSpeedCardLayout">
+            <property name="leftMargin">   <number>10</number> </property>
+            <property name="topMargin">    <number>6</number>  </property>
+            <property name="rightMargin">  <number>10</number> </property>
+            <property name="bottomMargin"> <number>6</number>  </property>
+            <property name="spacing">      <number>2</number>  </property>
+            <item>
+             <widget class="QLabel" name="targetSpeedLabel">
+              <property name="text"><string>TARGET SPEED</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="targetSpeed">
+              <property name="text"><string notr="true">100.00 %</string></property>
+              <property name="role" stdset="0"><string notr="true">value</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Real Speed -->
+         <item>
+          <widget class="QFrame" name="realSpeedCard">
+           <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+             <horstretch>1</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="realSpeedCardLayout">
+            <property name="leftMargin">   <number>10</number> </property>
+            <property name="topMargin">    <number>6</number>  </property>
+            <property name="rightMargin">  <number>10</number> </property>
+            <property name="bottomMargin"> <number>6</number>  </property>
+            <property name="spacing">      <number>2</number>  </property>
+            <item>
+             <widget class="QLabel" name="realSpeedLabel">
+              <property name="text"><string>REAL SPEED</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="realSpeed">
+              <property name="text"><string notr="true">000.00 %</string></property>
+              <property name="role" stdset="0"><string notr="true">value</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Engine Load -->
+         <item>
+          <widget class="QFrame" name="simLoadCard">
+           <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+             <horstretch>1</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="simLoadCardLayout">
+            <property name="leftMargin">   <number>10</number> </property>
+            <property name="topMargin">    <number>6</number>  </property>
+            <property name="rightMargin">  <number>10</number> </property>
+            <property name="bottomMargin"> <number>6</number>  </property>
+            <property name="spacing">      <number>2</number>  </property>
+            <item>
+             <widget class="QLabel" name="simLoadLabel">
+              <property name="text"><string>ENGINE LOAD</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="simLoadVal">
+              <property name="text"><string notr="true">000.00 %</string></property>
+              <property name="role" stdset="0"><string notr="true">value</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Update Load -->
+         <item>
+          <widget class="QFrame" name="guiLoadCard">
+           <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+             <horstretch>1</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="guiLoadCardLayout">
+            <property name="leftMargin">   <number>10</number> </property>
+            <property name="topMargin">    <number>6</number>  </property>
+            <property name="rightMargin">  <number>10</number> </property>
+            <property name="bottomMargin"> <number>6</number>  </property>
+            <property name="spacing">      <number>2</number>  </property>
+            <item>
+             <widget class="QLabel" name="guiLoadLabel">
+              <property name="text"><string>UPDATE LOAD</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="guiLoadVal">
+              <property name="text"><string notr="true">000.00 %</string></property>
+              <property name="role" stdset="0"><string notr="true">value</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- GUI Overload (hidden until needed) -->
+         <item>
+          <widget class="QFrame" name="overLoadCard">
+           <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+             <horstretch>1</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="overLoadCardLayout">
+            <property name="leftMargin">   <number>10</number> </property>
+            <property name="topMargin">    <number>6</number>  </property>
+            <property name="rightMargin">  <number>10</number> </property>
+            <property name="bottomMargin"> <number>6</number>  </property>
+            <property name="spacing">      <number>2</number>  </property>
+            <item>
+             <widget class="QLabel" name="overLoadLabel">
+              <property name="text"><string>GUI OVERLOAD</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="overLoadVal">
+              <property name="text"><string notr="true">000.00 %</string></property>
+              <property name="role" stdset="0"><string notr="true">valueDanger</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Real FPS -->
+         <item>
+          <widget class="QFrame" name="fpsCard">
+           <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+             <horstretch>1</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="fpsCardLayout">
+            <property name="leftMargin">   <number>10</number> </property>
+            <property name="topMargin">    <number>6</number>  </property>
+            <property name="rightMargin">  <number>10</number> </property>
+            <property name="bottomMargin"> <number>6</number>  </property>
+            <property name="spacing">      <number>2</number>  </property>
+            <item>
+             <widget class="QLabel" name="fpsLabel">
+              <property name="text"><string>REAL FPS</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="fpsVal">
+              <property name="text"><string notr="true">0</string></property>
+              <property name="role" stdset="0"><string notr="true">value</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <!-- ====================== Main MCU card ====================== -->
+       <item>
+        <widget class="QFrame" name="mainMcuCard">
+         <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+         <property name="role" stdset="0"><string notr="true">card</string></property>
+         <layout class="QHBoxLayout" name="mainMcuCardLayout">
+          <property name="leftMargin">   <number>10</number> </property>
+          <property name="topMargin">    <number>6</number>  </property>
+          <property name="rightMargin">  <number>10</number> </property>
+          <property name="bottomMargin"> <number>6</number>  </property>
+          <property name="spacing">      <number>10</number> </property>
+          <item>
+           <widget class="QLabel" name="mainMcuLabel">
+            <property name="text"><string>MAIN MCU</string></property>
+            <property name="role" stdset="0"><string notr="true">caption</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="mainMcuName">
+            <property name="text"><string notr="true">-</string></property>
+            <property name="role" stdset="0"><string notr="true">valueDark</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="mainMcu">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text"><string notr="true">-</string></property>
+            <property name="role" stdset="0"><string notr="true">value</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="rootBottomSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>4</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

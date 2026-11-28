@@ -1,0 +1,11 @@
+<!DOCTYPE SimulIDE>
+
+<itemlib>
+
+  <itemset category="Sensors &amp; Modules" type="Subcircuit" folder="digipot" >
+    <item name="I2C Digital Pot"  info="" icon=":/i2c-digital-pot.svg" />
+    <item name="SPI Digital Pot"  info="" icon=":/spi-digital-pot.svg" />
+    <item name="Parallel Digital Pot"  info="" icon=":/parallel-digital-pot.svg" />
+  </itemset>
+
+</itemlib>

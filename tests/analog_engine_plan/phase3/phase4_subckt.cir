@@ -1,0 +1,14 @@
+* SimulIDE circuit
+VBattery_1 N2 VBattery_1_int DC 5
+RVBattery_1_int VBattery_1_int 0 0.001
+RResistor_3 N0 N2 100
+RAmperimeter_4 N0 N1 1e-06
+XDiode_6 N1 0 PROTECTED_DIODE
+RVoltimeter_8 N1 0 1000000000
+
+* --- user library (verbatim) ---
+.subckt PROTECTED_DIODE a k
+Rs a mid 10
+D1 mid k DINT
+.model DINT D(IS=2.52n RS=0.568 N=1.752)
+.ends

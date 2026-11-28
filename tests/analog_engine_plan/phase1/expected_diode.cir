@@ -1,0 +1,9 @@
+* SimulIDE circuit
+VBattery_1 Na VBattery_1_int DC 5
+RVBattery_1_int VBattery_1_int 0 0.001
+RResistor_3 Nb Na 100
+RAmperimeter_10 Nb Nc 1e-06
+DDiode_5 Nc 0 DMOD1
+RVoltimeter_7 Nc 0 1e9
+.model DMOD1 D(IS=1.714352819e-07 N=2 RS=0.05)
+.end

@@ -1,0 +1,11 @@
+<!DOCTYPE SimulIDE>
+
+<!--
+    SDCC compiler entry: no local toolchain, no build steps.
+    Used for MCS-51 (8051) MCU drops (.c files). Actual compilation happens
+    server-side via Compiler::remoteCompile at /esm-api/mcs51/compile.
+    Pairs with SdccDebugger so line stepping works against the .lst/.map
+    shipped in the returned debug build.
+-->
+<compiler name="SDCC" type="sdcc">
+</compiler>

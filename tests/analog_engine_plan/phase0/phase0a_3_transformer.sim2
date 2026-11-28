@@ -1,0 +1,41 @@
+<circuit version="2.0.0-i1" rev="260807" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="1" ansi="0" width="3200" height="2400" >
+
+<item itemtype="AcSource" CircId="AcSource-1" mainComp="false" Show_id="true" Show_Val="true" Pos="-120,0" rotation="0" hflip="1" vflip="1" label="AcSource-1" idLabPos="-10,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="10 V" Frequency="50 Hz" />
+
+<item itemtype="Transformer" CircId="Transformer-1" mainComp="false" Show_id="true" Show_Val="true" Pos="0,0" rotation="0" hflip="1" vflip="1" label="Transformer-1" idLabPos="-16,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" CoupCoeff="0.99" BaseInd="1 H" />
+
+<item itemtype="Ground" CircId="Ground-3" mainComp="false" Show_id="true" Show_Val="true" Pos="-104,72" rotation="0" hflip="1" vflip="1" label="Ground-3" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Ground" CircId="Ground-4" mainComp="false" Show_id="true" Show_Val="true" Pos="-56,72" rotation="0" hflip="1" vflip="1" label="Ground-4" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Ground" CircId="Ground-5" mainComp="false" Show_id="true" Show_Val="true" Pos="16,72" rotation="0" hflip="1" vflip="1" label="Ground-5" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Node" CircId="Node-9" mainComp="false" Pos="56,0" />
+
+<item itemtype="Resistor" CircId="Resistor-1" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="104,0" rotation="0" hflip="1" vflip="1" label="Resistor-1" idLabPos="-11,-24.5" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="1000 Ω" />
+
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Show_id="true" Show_Val="true" Pos="160,16" rotation="0" hflip="1" vflip="1" label="Ground-6" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Voltimeter" CircId="Voltimeter-7" mainComp="false" Show_id="true" Show_Val="true" Pos="64,-88" rotation="0" hflip="1" vflip="1" label="Voltimeter-7" idLabPos="-32,-44" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Ground" CircId="Ground-8" mainComp="false" Show_id="true" Show_Val="true" Pos="112,-56" rotation="0" hflip="1" vflip="1" label="Ground-8" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Connector" uid="Connector-1" startpinid="AcSource-1-lPin" endpinid="Transformer-1-P00Pin" pointList="-136,0,-136,-40,-16,-40,-16,0" color="#65a30d" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="AcSource-1-rPin" endpinid="Ground-3-Gnd" pointList="-104,0,-104,56" color="#0891b2" />
+
+<item itemtype="Connector" uid="Connector-3" startpinid="Transformer-1-P01Pin" endpinid="Ground-4-Gnd" pointList="-16,24,-16,56,-56,56" color="#0a626f" />
+
+<item itemtype="Connector" uid="Connector-4" startpinid="Transformer-1-S01Pin" endpinid="Ground-5-Gnd" pointList="16,24,16,56" color="#2dd4bf" />
+
+<item itemtype="Connector" uid="Connector-5" startpinid="Transformer-1-S00Pin" endpinid="Node-9-0" pointList="16,0,56,0" color="#16a34a" />
+
+<item itemtype="Connector" uid="Connector-6" startpinid="Node-9-1" endpinid="Resistor-1-lPin" pointList="56,0,88,0" color="#c026d3" />
+
+<item itemtype="Connector" uid="Connector-7" startpinid="Resistor-1-rPin" endpinid="Ground-6-Gnd" pointList="120,0,160,0" color="#ea580c" />
+
+<item itemtype="Connector" uid="Connector-8" startpinid="Node-9-2" endpinid="Voltimeter-7-lPin" pointList="56,0,56,-72" color="#4f46e5" />
+
+<item itemtype="Connector" uid="Connector-9" startpinid="Voltimeter-7-rPin" endpinid="Ground-8-Gnd" pointList="72,-72,112,-72" color="#0d9488" />
+
+</circuit>

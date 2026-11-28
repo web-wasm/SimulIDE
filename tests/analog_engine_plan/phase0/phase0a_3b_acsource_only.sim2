@@ -1,0 +1,17 @@
+<circuit version="2.0.0-i1" rev="260807" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="1" ansi="0" width="3200" height="2400" >
+
+<item itemtype="AcSource" CircId="AcSource-1" mainComp="false" Show_id="true" Show_Val="true" Pos="-80,0" rotation="0" hflip="1" vflip="1" label="AcSource-1" idLabPos="-10,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="10 V" Frequency="50 Hz" />
+
+<item itemtype="Resistor" CircId="Resistor-1" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="16,0" rotation="0" hflip="1" vflip="1" label="Resistor-1" idLabPos="-11,-24.5" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="1000 Ω" />
+
+<item itemtype="Ground" CircId="Ground-3" mainComp="false" Show_id="true" Show_Val="true" Pos="-64,72" rotation="0" hflip="1" vflip="1" label="Ground-3" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Show_id="true" Show_Val="true" Pos="72,16" rotation="0" hflip="1" vflip="1" label="Ground-6" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Connector" uid="Connector-1" startpinid="AcSource-1-lPin" endpinid="Resistor-1-lPin" pointList="-96,0,-96,-40,0,-40,0,0" color="#65a30d" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="AcSource-1-rPin" endpinid="Ground-3-Gnd" pointList="-64,0,-64,56" color="#0891b2" />
+
+<item itemtype="Connector" uid="Connector-3" startpinid="Resistor-1-rPin" endpinid="Ground-6-Gnd" pointList="32,0,72,0" color="#0a626f" />
+
+</circuit>

@@ -1,0 +1,12 @@
+<!DOCTYPE SimulIDE>
+
+<!--
+    Microchip XC8 compiler entry: no local toolchain, no build steps.
+    Used for 8-bit PIC MCU drops (.c / .cpp). Actual compilation
+    happens server-side via Compiler::remoteCompile; the mcu / family
+    fields tell the server which XC8 target + DFP to invoke.
+    Pairs with Xc8Debugger so DWARF stepping, variable inspection,
+    and disassembly work against the returned .elf.
+-->
+<compiler name="XC8" type="xc8">
+</compiler>

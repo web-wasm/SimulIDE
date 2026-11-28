@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, user-scalable=0"/>
+
+    <title>@APPNAME@</title>
+    <style>
+      /* Design tokens (mirrors resources/themes/tokens.json). The
+         loading screen can't read SimulIDE's runtime theme (it shows before
+         the wasm boots), so it picks light/dark from sessionStorage[simulide_theme]
+         — the same key the embedding shell sets — falling back to the OS scheme. */
+      :root {
+        --bg:      #ffffff;
+        --surface: #fafafa;
+        --sk-base: #f0f0f0;
+        --sk-hi:   #ffffff;   /* white shimmer highlight */
+        --muted:   #6c6c6c;
+        --accent:  #0a626f;
+        --border:  #ededed;
+      }
+      :root.dark {
+        --bg:      #262626;
+        --surface: #202020;
+        --sk-base: #2d2d2d;
+        --sk-hi:   #3d3d3d;   /* grey shimmer on dark */
+        --muted:   #b8b8b8;
+        --accent:  #20bbd2;
+        --border:  #3b3b3b;
+      }
+
+      html, body { padding: 0; margin: 0; overflow: hidden; height: 100vh;
+        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+      /* The Qt6 render target. In Qt6 WASM Qt draws into a div, not a canvas. */
+      #screen { width: 100%; height: 100%; }
+
+      /* ---- Loading screen ---- */
+      #qtspinner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        height: 100vh;
+        background: var(--bg);
+        z-index: 1000;
+        margin: 0; padding: 0; overflow: hidden;
+      }
+
+      /* Skeleton of the SimulIDE workspace: a toolbar row over a canvas. */
+      .sk-app {
+        width: min(560px, 76vw);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        box-shadow: 0 8px 30px rgba(10, 98, 111, 0.10);
+      }
+      .sk-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .sk-btn    { width: 26px;  height: 26px; border-radius: 6px; }
+      .sk-search { flex: 1; height: 26px; border-radius: 6px; max-width: 200px; }
+      .sk-spacer { flex: 1; }
+      .sk-canvas { height: 230px; border-radius: 8px; }
+
+      /* Shimmer sweep shared by all skeleton blocks. */
+      .sk {
+        background: linear-gradient(90deg,
+          var(--sk-base) 25%, var(--sk-hi) 37%, var(--sk-base) 63%);
+        background-size: 400% 100%;
+        animation: shimmer 1.5s linear infinite;
+      }
+      @keyframes shimmer {
+        0%   { background-position: 100% 0; }
+        100% { background-position: 0 0; }
+      }
+
+      .loader-text {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        color: var(--accent);
+      }
+
+      /* Indeterminate teal progress bar. */
+      .progress {
+        width: min(560px, 76vw);
+        height: 3px;
+        background: var(--sk-base);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: -8px;
+      }
+      .progress .bar {
+        width: 38%; height: 100%;
+        background: var(--accent);
+        border-radius: 2px;
+        animation: indeterminate 1.25s cubic-bezier(0.65,0,0.35,1) infinite;
+      }
+      @keyframes indeterminate {
+        0%   { margin-left: -40%; }
+        100% { margin-left: 100%; }
+      }
+
+      #qtstatus { font-size: 13px; color: var(--muted); min-height: 18px; margin-top: -10px; }
+
+      noscript {
+        position: fixed; top: 20px; left: 20px; right: 20px;
+        background: #dc2626; color: #fff; padding: 15px;
+        border-radius: 6px; text-align: center; z-index: 2000;
+      }
+    </style>
+    <script type="text/javascript">
+      // Apply the theme to the loading screen ASAP (before first paint) so a
+      // dark embed never flashes a white loader.
+      (function () {
+        var t = '';
+        try { t = sessionStorage.getItem('simulide_theme') || ''; } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.classList.toggle('dark', t === 'dark');
+      })();
+    </script>
+    <script type="text/javascript">
+      // --- Cap the device pixel ratio (rendering performance) ----------------
+      // Qt-WASM sizes its render buffer at css_size x window.devicePixelRatio and
+      // rasterizes it in SOFTWARE on a single thread. On HiDPI / Retina / 4K-
+      // scaled screens (DPR 2-3) that is 4-9x the pixels of a DPR-1 screen for the
+      // same layout -- a major cause of slow rendering and freezes here. We cap
+      // the DPR that Qt sees so the buffer stays bounded; the browser upscales the
+      // result to the physical display (slightly softer, much cheaper to draw).
+      //
+      // Must run BEFORE Qt boots (it reads the value during load). We shadow the
+      // property on window but keep calling the native getter, so browser zoom /
+      // moving between monitors is still tracked -- we just clamp the maximum.
+      // Tune DPR_CAP: 1.0 = cheapest/softest, 2.0 = only caps DPR-3 displays.
+      (function () {
+        var DPR_CAP = 1.5;
+        try {
+          var desc = Object.getOwnPropertyDescriptor( window, 'devicePixelRatio' )
+                  || Object.getOwnPropertyDescriptor( Window.prototype, 'devicePixelRatio' );
+          var nativeGet = desc && desc.get;
+          var read = nativeGet ? function () { return nativeGet.call( window ); }
+                               : (function (v) { return function () { return v; }; })( window.devicePixelRatio || 1 );
+          Object.defineProperty( window, 'devicePixelRatio', {
+            configurable: true,
+            get: function () { return Math.min( read(), DPR_CAP ); }
+          });
+        } catch ( e ) { console.warn( 'devicePixelRatio cap failed:', e ); }
+      })();
+    </script>
+    <script type="text/javascript">
+      // --- Stub navigator.clipboard.write (it leaks the whole wasm heap) ------
+      // navigator.clipboard.write() creates a Blink ClipboardPromise, and
+      // ClipboardPromise/ClipboardWriter is held by a *C++ Persistent GC root*
+      // that keeps its creation realm alive until the write settles (which it
+      // never does if the frame goes away first). Embedded in an iframe the
+      // host later removes, that realm is detached but never collected, and it
+      // still retains window.Module -> HEAPU8 -> the 768 MB - 1 GB
+      // SharedArrayBuffer. Ctrl+C once, unload the iframe, and the heap stays
+      // resident; a few examples later the tab OOMs. (Nulling Module on
+      // teardown does not help -- Qt's own document/window listeners in the
+      // detached realm also close over wasmMemory. The realm must not leak.)
+      //
+      // We stub write()/writeText() rather than hiding readText(), because
+      // QWasmClipboard latches its whole strategy on
+      //     m_hasClipboardApi = navigator.clipboard && navigator.clipboard.readText
+      // and the m_hasClipboardApi==false path is much worse here: Qt then stops
+      // delivering Ctrl+C in processKey() and instead re-synthesizes it from
+      // inside the native copy event, whose setMimeData() re-enters
+      // document.execCommand('copy') *during* that same copy dispatch. Under
+      // ASYNCIFY that nested wasm re-entry stalls the copy for 10+ s (visible
+      // as the selection not clearing -- Circuit::keyPressEvent calls
+      // clearSelection() right after copy()).
+      //
+      // With m_hasClipboardApi==true Qt keeps its fast single pass: processKey
+      // delivers Ctrl+C to the app immediately, then lets the native copy event
+      // through so commonCopyEvent() writes the fresh QMimeData into
+      // event.clipboardData. The system clipboard is therefore ALREADY
+      // populated by the time write() is called -- the write() is pure
+      // redundancy for Ctrl+C, so a resolved JS promise is a faithful stub.
+      // (qstdweb::Promise::make qFatals unless we return something whose
+      // constructor.name is "Promise", hence Promise.resolve().)
+      //
+      // Programmatic copies with no native event behind them (menu Copy,
+      // Circuit::importCircuit) still need a real push to the system clipboard,
+      // so outside a cut/copy dispatch we fall back to execCommand('copy'),
+      // which fires exactly one copy event for Qt to answer. The in-event
+      // counter is what keeps that from nesting.
+      //
+      // Must run BEFORE Qt boots (QWasmClipboard is built with QApplication).
+      (function () {
+        try {
+          var clip = navigator.clipboard;
+          if ( !clip || typeof clip.write !== 'function' ) return;
+
+          var inClipboardEvent = 0;
+          [ 'copy', 'cut' ].forEach( function ( type ) {
+            // Capture runs before Qt's document listener, bubble after it.
+            window.addEventListener( type, function () {
+              inClipboardEvent++;
+              // Backstop: if anything stops propagation before the bubble
+              // handler, don't leave the flag stuck set across tasks.
+              setTimeout( function () { inClipboardEvent = 0; }, 0 );
+            }, true );
+            window.addEventListener( type, function () {
+              if ( inClipboardEvent > 0 ) inClipboardEvent--;
+            }, false );
+          } );
+
+          var stub = function () {
+            if ( inClipboardEvent === 0 ) {
+              try { document.execCommand( 'copy' ); } catch ( e ) {}
+            }
+            return Promise.resolve();
+          };
+          [ 'write', 'writeText' ].forEach( function ( m ) {
+            Object.defineProperty( clip, m,
+              { configurable: true, writable: true, value: stub } );
+          } );
+        } catch ( e ) { console.warn( 'clipboard shim failed:', e ); }
+      })();
+    </script>
+  </head>
+  <body onload="init()">
+    <figure style="overflow:visible;margin:0;" id="qtspinner">
+      <div class="sk-app" aria-hidden="true">
+        <div class="sk-toolbar">
+          <span class="sk-btn sk"></span>
+          <span class="sk-search sk"></span>
+          <span class="sk-spacer"></span>
+          <span class="sk-btn sk"></span>
+          <span class="sk-btn sk"></span>
+          <span class="sk-btn sk"></span>
+        </div>
+        <div class="sk-canvas sk"></div>
+      </div>
+      <div class="loader-text">Preparing workspace…</div>
+      <div class="progress"><div class="bar"></div></div>
+      <div id="qtstatus">Loading…</div>
+      <noscript>JavaScript is disabled. Please enable JavaScript to use this application.</noscript>
+    </figure>
+    <div id="screen"></div>
+
+    <script type="text/javascript">
+        async function init() {
+            const spinner = document.querySelector('#qtspinner');
+            const screen  = document.querySelector('#screen');
+            const status  = document.querySelector('#qtstatus');
+
+            const showUi = (ui) => {
+                [spinner, screen].forEach(el => el.style.display = 'none');
+                if (screen === ui) screen.style.position = 'default';
+                ui.style.display = (ui === spinner) ? 'flex' : 'block';
+            };
+
+            // SimulIDE takes a 768 MB WebAssembly heap at startup and grows it
+            // on demand up to 1 GB (see QT_WASM_INITIAL_MEMORY in SimulIDE.pri).
+            // Sized so two instances fit in one tab. On low-RAM devices even the
+            // initial allocation can fail and the app would otherwise show a
+            // blank page. We do NOT pre-allocate to test — holding a probe
+            // buffer alongside the real heap could cause the very OOM we want to
+            // avoid. Instead: a zero-cost deviceMemory hint before load, and a
+            // clear message if the real load OOMs.
+            const REQUIRED_GB = 0.75;   // 768 MB initial heap
+            const MAX_GB      = 1;
+            const looksLikeOom = (e) => {
+                const s = ((e && (e.message || e.name)) || String(e)).toLowerCase();
+                return s.includes('memory') || s.includes('allocat')
+                    || s.includes('rangeerror') || e instanceof RangeError;
+            };
+            const oomMessage =
+                'Not enough memory to run the simulator.<br>'
+              + 'It needs about ' + REQUIRED_GB + ' GB of free RAM to start '
+              + '(up to ' + MAX_GB + ' GB for large circuits). '
+              + 'Please close other tabs/apps and reload, or try a device with more memory.';
+
+            try {
+                showUi(spinner);
+                status.innerHTML = 'Loading…';
+
+                // navigator.deviceMemory is a coarse hint (GB, capped at 8);
+                // when clearly below what we need, warn early but still try —
+                // some devices under-report, so this must not block the load.
+                // 2 GB is the threshold rather than 1: the embed can run two
+                // instances, and the browser itself needs room beyond our heap.
+                if( typeof navigator.deviceMemory === 'number'
+                 && navigator.deviceMemory > 0 && navigator.deviceMemory < 2 )
+                    status.innerHTML = 'Loading… (this device reports low memory; '
+                                     + 'the simulator needs ~' + REQUIRED_GB + ' GB)';
+
+                // Qt6's MODULARIZE build no longer puts the EmscriptenModule on window.Module,
+                // and qtLoad's own returned promise NEVER resolves for an ASYNCIFY Qt GUI app
+                // (callMain -> QApplication::exec -> emscripten_sleep unwinds the JS stack).
+                // Wrap entryFunction so we capture the instance the moment it's created —
+                // before qtLoad invokes callMain — and expose it for parent pages:
+                //   iframe.contentWindow.Module.SimulIDEBridge.instance()
+                const origEntry = window.@APPEXPORTNAME@;
+                const wrappedEntry = (cfg) => origEntry(cfg).then(inst => {
+                    window.Module = inst;
+                    return inst;
+                });
+
+                await qtLoad({
+                    qt: {
+                        onLoaded: () => showUi(screen),
+                        onExit: exitData => {
+                            let msg = 'Application exit';
+                            if (exitData.code !== undefined) msg += ` with code ${exitData.code}`;
+                            if (exitData.text !== undefined) msg += ` (${exitData.text})`;
+                            status.innerHTML = msg;
+                            showUi(spinner);
+                        },
+                        entryFunction: wrappedEntry,
+                        containerElements: [screen],
+                        @PRELOAD@
+                    }
+                });
+            } catch (e) {
+                console.error(e);
+                console.error(e.stack);
+                // A fixed-heap OOM surfaces here as a RangeError / "could not
+                // allocate memory". Show the actionable memory message instead
+                // of the raw error so the user isn't left with a blank screen.
+                status.innerHTML = looksLikeOom(e)
+                    ? oomMessage
+                    : 'Error: ' + (e && e.message ? e.message : e);
+            }
+        }
+    </script>
+    <script src="@APPNAME@.js"></script>
+    <script type="text/javascript" src="@QTLOADER@"></script>
+  </body>
+</html>

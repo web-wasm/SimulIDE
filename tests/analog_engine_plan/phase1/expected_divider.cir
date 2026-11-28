@@ -1,0 +1,7 @@
+* SimulIDE circuit
+VBattery_1 Na VBattery_1_int DC 5
+RVBattery_1_int VBattery_1_int 0 0.001
+RResistor_3 Nb Na 1000
+RResistor_5 0 Nb 3000
+RVoltimeter_7 Nb 0 1e9
+.end

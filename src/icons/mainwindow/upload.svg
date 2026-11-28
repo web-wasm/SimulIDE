@@ -1,0 +1,21 @@
+<svg
+  class="lucide lucide-history"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+<path class="cls-1" d="M11.63,18.42v2"/>
+<path class="cls-1" d="M5.63,18.42v2"/>
+<path class="cls-1" d="M11.63,2.42v2"/>
+<path class="cls-1" d="M5.63,2.42v2"/>
+<path class="cls-1" d="M17.63,2.42v2"/>
+<path class="cls-2" d="M15.34,19.08l3.5-3.5,3.5,3.5"/>
+<path class="cls-2" d="M18.84,21.83v-5"/>
+<path class="cls-1" d="M21.61,13.6V7.87a2.26,2.26,0,0,0-2-2.45H3.66a2.26,2.26,0,0,0-2,2.45v7a2.25,2.25,0,0,0,2,2.44h9"/>
+</svg>

@@ -1,0 +1,41 @@
+<circuit version="2.0.0-i1" rev="260807" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" anicurr="1" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Show_id="true" Show_Val="true" Pos="-104,20" rotation="0" hflip="1" vflip="1" label="Ground-6" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Node" CircId="Node-9" mainComp="false" Pos="-16,4" />
+
+<item itemtype="Battery" CircId="Battery-1" mainComp="false" Show_id="true" Show_Val="true" Pos="88,4" rotation="0" hflip="1" vflip="1" label="Battery-1" idLabPos="-10,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Resistance="1 mΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-3" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="24,4" rotation="0" hflip="1" vflip="1" label="Resistor-3" idLabPos="-11,-24.5" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="1000 Ω" />
+
+<item itemtype="Ground" CircId="Ground-8" mainComp="false" Show_id="true" Show_Val="true" Pos="40,-44" rotation="0" hflip="1" vflip="1" label="Ground-8" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Ground" CircId="Ground-2" mainComp="false" Show_id="true" Show_Val="true" Pos="136,20" rotation="0" hflip="1" vflip="1" label="Ground-2" idLabPos="-8,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Voltimeter" CircId="Voltimeter-7" mainComp="false" Show_id="true" Show_Val="true" Pos="-8,-76" rotation="0" hflip="1" vflip="1" label="Voltimeter-7" idLabPos="-32,-44" labelrot="0" valLabPos="-16,8" valLabRot="0" />
+
+<item itemtype="Resistor" CircId="Resistor-5" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-56,4" rotation="0" hflip="1" vflip="1" label="Resistor-5" idLabPos="-11,-24.5" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="3000 Ω" />
+
+<item itemtype="Connector" uid="Connector-8" startpinid="Resistor-3-lPin" endpinid="Node-9-0" pointList="8,4,-16,4" color="#65a30d" />
+
+<item itemtype="Connector" uid="Connector-9" startpinid="Node-9-2" endpinid="Resistor-5-rPin" pointList="-16,4,-40,4" color="#65a30d" />
+
+<item itemtype="Connector" uid="Connector-4" startpinid="Battery-1-lPin" endpinid="Resistor-3-rPin" pointList="72,4,40,4" color="#0891b2" />
+
+<item itemtype="Connector" uid="Connector-3" startpinid="Battery-1-rPin" endpinid="Ground-2-Gnd" pointList="104,4,136,4" color="#0a626f" />
+
+<item itemtype="Connector" uid="Connector-6" startpinid="Ground-6-Gnd" endpinid="Resistor-5-lPin" pointList="-104,4,-72,4" color="#2dd4bf" />
+
+<item itemtype="Connector" uid="Connector-7" startpinid="Voltimeter-7-lPin" endpinid="Node-9-1" pointList="-16,-60,-16,4" color="#65a30d" />
+
+<item itemtype="Connector" uid="connector-2" startpinid="Voltimeter-7-rPin" endpinid="Ground-8-Gnd" pointList="0,-60,40,-60" color="#16a34a" />
+
+<item itemtype="Battery" CircId="Battery-11" mainComp="false" Show_id="true" Show_Val="true" Pos="88,140" rotation="0" hflip="1" vflip="1" label="Battery-11" idLabPos="-10,-30" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="9 V" Resistance="1 mΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-12" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="24,140" rotation="0" hflip="1" vflip="1" label="Resistor-12" idLabPos="-11,-24.5" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="470 Ω" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="Battery-11-lPin" endpinid="Resistor-12-rPin" pointList="72,140,40,140" color="#c026d3" />
+
+<item itemtype="Connector" uid="Connector-14" startpinid="Resistor-12-lPin" endpinid="Battery-11-rPin" pointList="8,140,8,188,104,188,104,140" color="#ea580c" />
+
+</circuit>

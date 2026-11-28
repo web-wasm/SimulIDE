@@ -1,0 +1,18 @@
+rules: ByteCount Address Type Checksum
+
+# Intel-HEX record fields. Foreground colours are resolved from the active theme
+# by Theme::editorToken() (role names bytecount/address/type/checksum), so no
+# literal colours or background boxes here — the view matches the app's design
+# language in both light and dark. Bold is kept for the address field only.
+
+Checksum-style: default default false false
+Checksum: "[0-9a-fA-F]{2}$"
+
+Type-style: default default false false
+Type: "^:.{6}([0-9a-fA-F]{2})"
+
+Address-style: default default true false
+Address: "^:.{3}([0-9a-fA-F]{3})"
+
+ByteCount-style: default default false false
+ByteCount: "^:[0-9a-fA-F]{2}"

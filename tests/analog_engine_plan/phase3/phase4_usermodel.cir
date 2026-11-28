@@ -1,0 +1,10 @@
+* SimulIDE circuit
+VBattery_1 N2 VBattery_1_int DC 5
+RVBattery_1_int VBattery_1_int 0 0.001
+RResistor_3 N0 N2 100
+RAmperimeter_4 N0 N1 1e-06
+DDiode_6 N1 0 D1N4148
+RVoltimeter_8 N1 0 1000000000
+
+* --- user library (verbatim) ---
+.model D1N4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=75 IBV=5u)

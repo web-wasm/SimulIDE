@@ -1,0 +1,323 @@
+/***************************************************************************
+ *   Copyright (C) 2018 by Santiago González                               *
+ *                                                                         *
+ ***( see copyright.txt file at root folder )*******************************/
+
+#include <QPainter>
+#include <QPainterPath>
+#include <QRadialGradient>
+
+#include "ledrgb.h"
+#include "connector.h"
+#include "circuit.h"
+#include "simulator.h"
+#include "itemlibrary.h"
+#include "circuitwidget.h"
+#include "pin.h"
+
+#include "boolprop.h"
+#include "doubleprop.h"
+
+#define tr(str) simulideTr("LedRgb",str)
+
+Component* LedRgb::construct( QString type, QString id )
+{ return new LedRgb( type, id ); }
+
+LibraryItem* LedRgb::libraryItem()
+{
+    return new LibraryItem(
+        tr("Led Rgb"),
+        "Leds",
+        "ledrgb.png",
+        "LedRgb",
+        LedRgb::construct);
+}
+
+LedRgb::LedRgb( QString type, QString id )
+      : Component( type, id )
+      , eElement( id )
+{
+    m_graphical = true;
+    m_color = QColor(0,0,0);
+    bright[0] = 15;
+    bright[1] = 15;
+    bright[2] = 15;
+
+    setComCathode( true );
+
+    m_pin.resize( 4 );
+    for( int i=0; i<3; ++i )
+    {
+        m_pin[i] = new Pin( 180, QPoint(-16, -8+8*i ), m_id+"-Pin"+QString::number(i), 0, this);
+        m_pin[i]->setColor( QColor(180*(i==0),120*(i==1),160*(i==2)) );
+    }
+    m_pin[3] = new Pin( 0, QPoint( 16, 0 ), m_id+"-Pin"+QString::number(3), 0, this);
+
+    m_pin[0]->setTipText( tr("Red") );     // Shown when hovering the Pin
+    m_pin[1]->setTipText( tr("Green") );
+    m_pin[2]->setTipText( tr("Blue") );
+    m_pin[3]->setTipText( m_commonCathode ? tr("Common Cathode") : tr("Common Anode") );
+
+    for( int i=0; i<3; ++i )
+    {
+        QString ledId = id+"_Led"+QString::number(i);
+        m_led[i] = new eLed( ledId );
+        m_led[i]->setEpin( 0, new ePin( ledId+"-ePin"+QString::number(0), 0 ) );
+        m_led[i]->setEpin( 1, new ePin( ledId+"-ePin"+QString::number(1), 1 ) );
+        if( i > 0 ) m_led[i]->setThreshold( 3.5 );
+    }
+    Simulator::self()->addToUpdateList( this );
+
+    addPropGroup( { tr("Electric"), {
+        new BoolProp<LedRgb>("CommonCathode", tr("Common Cathode"), ""
+                            , this, &LedRgb::isComCathode, &LedRgb::setComCathode, propNoCopy),
+
+        new ComProperty("", tr("Red:"),"","",0),
+
+        new DoubProp<LedRgb>("Threshold_R" , tr("Forward Voltage"), "V"
+                            , this, &LedRgb::threshold_R, &LedRgb::setThreshold_R ),
+
+        new DoubProp<LedRgb>("MaxCurrent_R", tr("Max Current"), "mA"
+                                , this, &LedRgb::maxCurrent_R, &LedRgb::setMaxCurrent_R ),
+
+        new DoubProp<LedRgb>("Resistance_R", tr("Resistance"), "Ω"
+                            , this, &LedRgb::res_R, &LedRgb::setRes_R ),
+
+        new ComProperty("", tr("Green:"),"","",0),
+
+        new DoubProp<LedRgb>("Threshold_G" , tr("Forward Voltage"), "V"
+                            , this, &LedRgb::threshold_G, &LedRgb::setThreshold_G ),
+
+        new DoubProp<LedRgb>("MaxCurrent_G", tr("Max Current"), "mA"
+                                , this, &LedRgb::maxCurrent_G, &LedRgb::setMaxCurrent_G ),
+
+        new DoubProp<LedRgb>("Resistance_G", tr("Resistance"), "Ω"
+                            , this, &LedRgb::res_G, &LedRgb::setRes_G ),
+
+        new ComProperty("", tr("Blue:"),"","",0),
+
+        new DoubProp<LedRgb>("Threshold_B" , tr("Forward Voltage"),"V"
+                            , this, &LedRgb::threshold_B, &LedRgb::setThreshold_B ),
+
+        new DoubProp<LedRgb>("MaxCurrent_B", tr("Max Current"),"mA"
+                            , this, &LedRgb::maxCurrent_B, &LedRgb::setMaxCurrent_B ),
+
+        new DoubProp<LedRgb>("Resistance_B", tr("Resistance"),"Ω"
+                            , this, &LedRgb::res_B, &LedRgb::setRes_B )
+    }, 0} );
+}
+LedRgb::~LedRgb(){}
+
+void LedRgb::stamp()
+{
+    eNode* comEnode = m_pin[3]->getEnode();
+    for( int i=0; i<3; ++i )
+    {
+        eNode* node = m_pin[i]->getEnode();
+        eLed* led   = m_led[i];
+
+        if( m_commonCathode ){
+            led->getEpin(0)->setEnode( node );
+            led->getEpin(1)->setEnode( comEnode );
+        }else{
+            led->getEpin(1)->setEnode( node );
+            led->getEpin(0)->setEnode( comEnode );
+}   }   }
+
+void LedRgb::updateStep()
+{
+    m_warning = false;
+    m_crashed = false;
+    bool updt = false;
+
+    for( int i=0; i<3; ++i )
+    {
+        double brg = m_led[i]->brightness()*255+15;
+        m_led[i]->updateBright();
+        m_warning |= m_led[i]->overCurrent() > 1.5;
+        m_crashed |= m_led[i]->overCurrent() > 2;
+        bright[i] = m_led[i]->brightness()*255+15;
+        if( bright[i] > 255 ) bright[i] = 255;
+        updt |= (brg != bright[i]) | m_warning;
+    }
+    if( updt ) update();
+}
+
+void LedRgb::setComCathode( bool cat )
+{
+    if( Simulator::self()->isRunning() ) CircuitWidget::self()->powerCircOff();
+    m_commonCathode = cat;
+    if( cat ) m_area = QRect(-8, -10, 20, 20 );
+    else      m_area = QRect(-12, -10, 20, 20 );
+
+    if( m_pin.size() > 3 ) // Not called from constructor: Pins already created
+        m_pin[3]->setTipText( cat ? tr("Common Cathode") : tr("Common Anode") );
+
+    Circuit::self()->update();
+}
+
+void LedRgb::setThreshold_R( double threshold )
+{ 
+    if( threshold < 1e-6 ) threshold = 1e-6;
+    m_led[0]->setThreshold( threshold );
+}
+
+void LedRgb::setMaxCurrent_R( double current )
+{
+    if( current < 1e-6 ) current = 1e-6;
+    m_led[0]->setMaxCurrent( current );
+}
+
+void LedRgb::setRes_R( double resist )
+{
+    if( resist == 0 ) resist = 1e-14;
+    m_led[0]->setResistance( resist );
+}
+
+void LedRgb::setThreshold_G( double threshold )
+{
+    if( threshold < 1e-6 ) threshold = 1e-6;
+    m_led[1]->setThreshold( threshold );
+}
+
+void LedRgb::setMaxCurrent_G( double current )
+{
+    if( current < 1e-6 ) current = 1e-6;
+    m_led[1]->setMaxCurrent( current );
+}
+
+void LedRgb::setRes_G( double resist )
+{
+    if( resist == 0 ) resist = 1e-14;
+    m_led[1]->setResistance( resist );
+}
+
+void LedRgb::setThreshold_B( double threshold )
+{
+    if( threshold < 1e-6 ) threshold = 1e-6;
+    m_led[2]->setThreshold( threshold );
+}
+
+void LedRgb::setMaxCurrent_B( double current )
+{
+    if( current < 1e-6 ) current = 1e-6;
+    m_led[2]->setMaxCurrent( current );
+}
+
+void LedRgb::setRes_B( double resist )
+{
+    if( resist == 0 ) resist = 1e-14;
+    m_led[2]->setResistance( resist );
+}
+
+void LedRgb::setHidden( bool hid, bool hidArea, bool hidLabel )
+{
+    Component::setHidden( hid, hidArea, hidLabel );
+    if( hid ) m_area = QRect(-10,-10, 20, 20 );
+    else{
+        if( m_commonCathode ) m_area = QRect( -8,-10, 20, 20 );
+        else                  m_area = QRect(-12,-10, 20, 20 );
+    }
+}
+
+QRectF LedRgb::boundingRect() const
+{
+    static constexpr qreal pad = 10.0;
+    return QRectF( m_area.x()      - pad,
+                   m_area.y()      - pad,
+                   m_area.width()  + pad * 2,
+                   m_area.height() + pad * 2 );
+}
+
+QPainterPath LedRgb::shape() const
+{
+    QPainterPath path;
+    path.addRect( m_area );
+    return path;
+}
+
+void LedRgb::paint( QPainter* p, const QStyleOptionGraphicsItem* o, QWidget* w )
+{
+    Component::paint( p, o, w );
+    p->setRenderHint( QPainter::Antialiasing, true );
+
+    const int   r = static_cast<int>( bright[0] );
+    const int   g = static_cast<int>( bright[1] );
+    const int   b = static_cast<int>( bright[2] );
+    const int   sum  = r + g + b;
+    const bool  isOn = sum > 90 && !m_crashed;   // floor is 15+15+15 = 45 when off
+
+    const QRectF br      = boundingRect();
+    const QPointF cArea  = m_area.center();
+    const qreal bodyR    = qMin( m_area.width(), m_area.height() ) * 0.45;
+
+    const QColor base = m_crashed ? QColor(60, 50, 40)
+                                  : QColor(r, g, b);
+
+    // ---- Package outline (the rectangular footprint behind the lens) -----
+    p->setPen( QPen( QColor(40, 40, 40), 1.0 ) );
+    p->setBrush( QColor(20, 20, 20, 200) );
+    p->drawRoundedRect( m_area, 3, 3 );
+
+    // ---- Halo: radial gradient extending past the body when on ----------
+    if( isOn )
+    {
+        const qreal haloR = qMin( br.width(), br.height() ) / 2.0 - 1;
+        const qreal coreFrac = qBound( 0.18, bodyR / haloR, 0.40 );
+
+        QColor core  = base; core .setAlpha( qMin( 235, 110 + sum / 3 ) );
+        QColor inner = base; inner.setAlpha( qMin( 170, 70  + sum / 4 ) );
+        QColor mid   = base; mid  .setAlpha( qMin( 90,  25  + sum / 9 ) );
+        QColor edge  = base; edge .setAlpha( 0 );
+
+        QRadialGradient halo( cArea, haloR );
+        halo.setColorAt( 0.0,             core );
+        halo.setColorAt( coreFrac,        inner );
+        halo.setColorAt( coreFrac + 0.28, mid );
+        halo.setColorAt( 1.0,             edge );
+
+        p->setPen( Qt::NoPen );
+        p->setBrush( halo );
+        p->drawEllipse( cArea, haloR, haloR );
+    }
+
+    // ---- Body: bright-centre gradient inside the lens ellipse -----------
+    QRadialGradient body( cArea + QPointF(-1, -1), bodyR );
+    if( m_crashed ){
+        body.setColorAt( 0.0, QColor(60, 50, 40) );
+        body.setColorAt( 1.0, QColor(20, 18, 15) );
+    }
+    else if( isOn ){
+        QColor hot(
+            qMin( 255, r + 110 ),
+            qMin( 255, g + 110 ),
+            qMin( 255, b + 110 ) );
+        body.setColorAt( 0.0, hot );
+        body.setColorAt( 0.5, base );
+        body.setColorAt( 1.0, base.darker( 145 ) );
+    }
+    else { // off — neutral dim package look (no per-channel identity since
+           // an off RGB LED has no "configured" colour to hint at)
+        body.setColorAt( 0.0, QColor(60, 60, 60) );
+        body.setColorAt( 0.6, QColor(35, 35, 35) );
+        body.setColorAt( 1.0, QColor(15, 15, 15) );
+    }
+    p->setBrush( body );
+    p->setPen( QPen( QColor(0, 0, 0, 180), 0.8 ) );
+    p->drawEllipse( m_area );
+
+    // ---- Specular pip when on -------------------------------------------
+    if( isOn )
+    {
+        const qreal pipR  = bodyR * 0.25;
+        const QPointF pip = cArea + QPointF( -bodyR * 0.4, -bodyR * 0.4 );
+        QRadialGradient pipG( pip, pipR );
+        pipG.setColorAt( 0.0, QColor(255, 255, 255, 200) );
+        pipG.setColorAt( 1.0, QColor(255, 255, 255,   0) );
+        p->setPen( Qt::NoPen );
+        p->setBrush( pipG );
+        p->drawEllipse( pip, pipR, pipR );
+    }
+
+    Component::paintSelected( p );
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE SimulIDE>
+
+<!--
+  Part library for diodes / zeners / LEDs.
+
+  The `spice` attribute is a SPICE .model BODY for the part. When present it is
+  the SINGLE SOURCE OF TRUTH: eDiode::getModels() derives satCurr_nA / emCoef /
+  resist / brkDown FROM it, so Engine A (the interactive simulator) and ngspice
+  cannot end up describing different physical parts. The plain attributes are
+  the fallback for parts that ship no card.
+
+  Two provenances, deliberately distinguished — do not blur them:
+
+    datasheet : a published model card for the real part. Accurate enough to
+                check against the datasheet's own operating points, which
+                tests/phase6/check_parts.sh does.
+    derived   : generated FROM SimulIDE's existing parameters. It buys A/B
+                consistency, NOT datasheet accuracy — the underlying numbers
+                are still SimulIDE's original approximation. Replace with a
+                real card when one is available.
+-->
+
+<itemlib>
+    <itemset type="diode">
+        <!-- provenance: datasheet. The standard 1N4148 card carried by most
+             SPICE distributions. Verified: the diode equation with these
+             parameters reproduces ngspice's operating point to 2.4 uV. -->
+        <item name="1N4148 signal" satCurr_nA="2.52" resist="0.568" emCoef="1.752" brkDown="75"
+              spice="D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=75 IBV=5u)" />
+
+        <!-- provenance: datasheet. 1 A / 1000 V general-purpose rectifier. -->
+        <item name="1N4007 rectifier" satCurr_nA="7.03" resist="0.0343" emCoef="1.808" brkDown="1000"
+              spice="D(IS=7.02767n RS=0.0342896 N=1.80803 CJO=26.853p M=0.333 VJ=0.5 TT=100n BV=1000 IBV=50n)" />
+
+        <!-- provenance: derived from SimulIDE's own parameters (below). -->
+        <item name="1N5711 Schottky" satCurr_nA="315" resist="2.8" emCoef="2.03" brkDown="70"
+              spice="D(IS=315n RS=2.8 N=2.03 BV=70)" />
+
+        <!-- provenance: derived from SimulIDE's own parameters (below). -->
+        <item name="1N34 germanium" satCurr_nA="0.2" resist="0.084" emCoef="2.19" brkDown="60"
+              spice="D(IS=0.2n RS=0.084 N=2.19 BV=60)" />
+    </itemset>
+
+    <itemset type="zener">
+        <!-- provenance: derived. A zener is a normal diode card plus BV/IBV. -->
+        <item name="Zener Default 3.3V" satCurr_nA="171.4352819281" resist="0" emCoef="2" brkDown="3.3"
+              spice="D(IS=171.4352819281n RS=0 N=2 BV=3.3 IBV=5m)" />
+    </itemset>
+
+    <itemset type="led">
+        <!-- provenance: derived. LED forward drop comes from the large N. -->
+        <item name="Blue Default" satCurr_nA="0.0931" resist="0.042" emCoef="7.47" brkDown="0"
+              spice="D(IS=0.0931n RS=0.042 N=7.47)" />
+    </itemset>
+
+</itemlib>

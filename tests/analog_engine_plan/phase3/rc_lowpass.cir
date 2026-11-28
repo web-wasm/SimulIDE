@@ -1,0 +1,5 @@
+* RC low pass
+VAcSource_1 N1 0 DC 0 AC 14.14213562 SIN(0 14.14213562 50)
+RResistor_3 N1 N3 1000
+CCapacitor_5 N3 0 1e-06
+RVoltimeter_7 N3 0 1e9
